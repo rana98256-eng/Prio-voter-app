@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b7a4b">
+<title>ভোটার তথ্য অনুসন্ধান</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg:#f3f5f7;--card:#fff;--tx:#161a1e;--mu:#667085;--ac:#0b7a4b;--ac2:#e7f5ee;--bd:#dde1e6;--dg:#c0392b;--hd1:#0b7a4b;--hd2:#064d2f}
+@media (prefers-color-scheme:dark){:root{--bg:#101316;--card:#1b1f24;--tx:#eceff3;--mu:#9aa4b2;--ac:#3ecf8e;--ac2:#16302480;--bd:#2f353d;--dg:#ff6b5b}}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans Bengali","SolaimanLipi",system-ui,sans-serif;background:var(--bg);color:var(--tx)}
+header{position:sticky;top:0;z-index:5;background:linear-gradient(135deg,var(--hd1),var(--hd2));color:#fff;padding:12px 14px;display:flex;align-items:center;justify-content:space-between}
+header h1{font-size:18px;margin:0}
+.ib{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:10px;font-size:15px;padding:8px 12px;cursor:pointer}
+.wrap{max-width:760px;margin:auto;padding:12px}
+.sb{display:flex;gap:8px;margin-bottom:8px}
+input,select{width:100%;padding:13px;font-size:16px;border:1px solid var(--bd);border-radius:12px;background:var(--card);color:var(--tx);min-width:0}
+select{flex:0 0 40%}
+.sf .g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:480px){.sf .g{grid-template-columns:1fr}}
+.sf label{display:block;font-size:13px;font-weight:600;color:var(--mu);margin:0 0 4px 2px}
+.sf .sc{margin-top:10px}
+.sf .sc select{flex:none;width:100%}
+.sf input:focus,.sf select:focus{outline:2px solid var(--ac);border-color:var(--ac)}
+body.user .adm{display:none}
+body:not(.user) .usr{display:none}
+textarea{width:100%;padding:12px;font-size:15px;border:1px solid var(--bd);border-radius:12px;background:var(--card);color:var(--tx);font-family:inherit;margin-top:8px}
+input[type=checkbox]{width:auto;margin-right:6px}
+input[type=color]{padding:2px;height:44px;margin-top:6px}
+.bimgs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.bimgs img{display:none;max-width:90px;max-height:90px;border-radius:10px;margin-top:6px;border:1px solid var(--bd)}
+.bl{display:block;font-size:13px;font-weight:600;color:var(--mu);margin:8px 0 4px}
+#sw{display:flex;gap:8px;flex-wrap:wrap}
+#sw i{width:34px;height:34px;border-radius:50%;cursor:pointer;border:3px solid transparent;display:block}
+#sw i.on{border-color:var(--tx)}
+#banner{display:none;padding:12px 14px;color:#fff;background:linear-gradient(135deg,var(--hd2),var(--hd1));align-items:center;gap:12px}
+.ph{width:56px;height:56px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,.85);background:#fff;flex:none}
+.sy{width:48px;height:48px;object-fit:contain;background:#fff;border-radius:10px;padding:3px;flex:none}
+#banner .tx,.fbrand .tx{flex:1;min-width:0}
+.bnm{font-weight:700;font-size:17px}
+.bms{font-size:13px;opacity:.95;white-space:pre-line}
+.fbrand{display:flex;align-items:center;gap:10px;margin-bottom:12px;padding:12px;border-radius:14px;background:linear-gradient(135deg,var(--hd2),var(--hd1));color:#fff}
+.fmsg{margin-top:14px;padding:12px;border-radius:12px;background:var(--ac2);border:1px dashed var(--ac);white-space:pre-line;font-size:16px}
+#res .card{border-left:5px solid var(--ac)}
+#res .card h3,#fc .nm,#pv .nm{color:var(--ac)}
+#res .kv b,#fc .kv b,#pv .kv b{color:var(--ac)}
+#pv{border-left:5px solid var(--ac)}
+#pv .kv{font-size:15px;padding:6px 0}
+#pv .nm{font-size:22px}
+#pv .fmsg{font-size:14px}
+.fbrand .ph{width:84px;height:84px}
+.fbrand .sy{width:72px;height:72px}
+.fbrand .bnm{font-size:21px}
+.fbrand .bms{font-size:15px}
+.sbtn{display:flex;gap:8px;margin-top:6px}
+.btn.go{flex:1;font-size:18px;font-weight:700;padding:14px;box-shadow:0 3px 8px rgba(11,122,75,.35)}
+.hint{font-size:13px;color:var(--mu);margin:2px 2px 10px}
+button{font-family:inherit}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:11px 16px;font-size:15px;cursor:pointer}
+.btn.sec{background:transparent;color:var(--tx);border:1px solid var(--bd)}
+.btn.dg{background:transparent;color:var(--dg);border:1px solid var(--dg)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:10px}
+.card h3{margin:0 0 8px;font-size:18px}
+.kv{display:flex;gap:8px;font-size:14px;padding:3px 0;border-top:1px dashed var(--bd)}
+.kv:first-of-type{border-top:0}
+.kv b{flex:0 0 36%;color:var(--mu);font-weight:500}
+.kv span{flex:1;word-break:break-word}
+.card .act{margin-top:10px;display:flex;gap:8px}
+.empty{text-align:center;color:var(--mu);padding:36px 10px}
+.cnt{font-size:13px;color:var(--mu);margin:0 2px 8px}
+#set,#full{position:fixed;top:0;right:0;bottom:0;left:0;background:var(--bg);overflow:auto;z-index:20;display:none}
+#set.on,#full.on{display:block}
+.bar{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--bd);background:var(--card);position:sticky;top:0}
+.bar h2{margin:0;font-size:18px}
+.li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0;border-top:1px solid var(--bd)}
+.li:first-child{border-top:0}
+.li small{color:var(--mu);display:block}
+.map{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.map label{font-size:13px;color:var(--mu)}
+.map select{flex:none;width:100%;padding:9px;font-size:14px}
+.big .kv{font-size:19px;padding:11px 0}
+.big .kv b{flex:0 0 38%}
+.big .nm{font-size:26px;font-weight:700;margin:6px 0 10px}
+.toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:10px 18px;border-radius:20px;font-size:14px;z-index:50;display:none}
+.big .kv{font-size:16px;padding:6px 0}
+.big .kv b{flex:0 0 34%}
+.big .nm{font-size:21px;margin:4px 0 6px}
+.big .kv.sl span{font-size:1.45em;font-weight:800;color:var(--ac)}
+.big .kv.sl b{font-weight:700}
+#pv .kv.sl span{font-size:1.4em}
+.fbrand{padding:8px 10px;margin-bottom:8px}
+.fbrand .ph{width:60px;height:60px}.fbrand .sy{width:54px;height:54px}.fbrand .bnm{font-size:18px}.fbrand .bms{font-size:13px}
+.fmsg{font-size:14px;padding:9px;margin-top:8px}
+#fc.card{padding:10px 12px}
+#cd{display:none;font-size:12.5px;font-weight:600;margin-top:3px;background:rgba(255,255,255,.2);padding:2px 9px;border-radius:8px}
+@media (max-width:600px){.big .kv{font-size:14.5px;padding:4px 0}.big .nm{font-size:19px}.fbrand .ph{width:52px;height:52px}.fbrand .sy{width:46px;height:46px}.fbrand .bnm{font-size:16px}.fmsg{font-size:13px}#full .bar{padding:8px 12px}#full .wrap{padding:8px}#copy{font-size:16px!important;padding:11px!important}}
+.fmsg{background:linear-gradient(135deg,var(--hd1),var(--hd2));color:#fff;font-weight:700;border:0;text-align:center;font-size:15px}
+.btn.emgb{width:100%;margin-bottom:10px;background:var(--dg);font-weight:700;font-size:16px;padding:12px}
+#emgp{position:fixed;top:0;right:0;bottom:0;left:0;background:var(--bg);overflow:auto;z-index:20;display:none;flex-direction:column}
+#emgp.on{display:flex}
+#emgc{flex:1;width:100%;max-width:760px;margin:0 auto;padding:12px}
+.cc .lb{font-size:13px;color:var(--mu);font-weight:600}
+.cc .nm2{font-size:19px;font-weight:700;margin:2px 0}
+.cc .no{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px;font-size:19px;font-weight:700;color:var(--ac)}
+.cp{padding:8px 14px;font-size:14px}
+#dev{position:sticky;bottom:0;background:var(--card);border-top:2px solid var(--ac);padding:10px 14px;display:flex;align-items:center;gap:12px}
+#dev .dp{width:54px;height:54px;border-radius:50%;object-fit:cover;background:var(--ac);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;flex:none}
+#dev .dt{flex:1;min-width:0}
+#dev .dl{font-size:12px;color:var(--mu)}
+#dev .dn{font-weight:700;font-size:16px}
+#dev .dm{font-size:15px}
+.hb{display:flex;gap:6px;flex:none}
+.ib{font-size:13px;padding:7px 10px;white-space:nowrap}
+.ib.red{background:var(--dg)}
+header>div:first-child{min-width:0}
+@media (max-width:600px){header h1{font-size:15px}header{padding:10px 10px;gap:6px}.ib{font-size:12px;padding:6px 8px}}
+.snrow{display:flex;align-items:center;gap:10px;margin:6px 0 8px}
+.snrow .snno{flex:none;padding:5px 10px;border-radius:10px;background:var(--ac2);color:var(--ac);font-weight:800;font-size:15px;white-space:nowrap}
+.big .snrow .nm,#fc .snrow .nm{flex:1;min-width:0;margin:0;font-size:21px;word-break:break-word}
+.cimgl{font-size:13px;color:var(--mu);font-weight:600;margin-top:12px}
+.cimg{display:block;width:100%;height:auto;margin:6px 0 10px;border:1px solid var(--bd);border-radius:8px;background:#fff}
+.gp{display:flex;gap:8px;margin-top:8px}
+.gp button{flex:1;padding:11px 6px;font:inherit;font-size:15px;border:1px solid var(--bd);border-radius:12px;background:var(--card);color:var(--tx);cursor:pointer}
+.gp button[aria-pressed="true"]{border-color:var(--ac);background:var(--ac2);color:var(--ac);font-weight:700}
+.gp button[aria-pressed="true"]:not(#pin)::before{content:"✓ "}
+.gp button:disabled,#scope:disabled{opacity:.55;cursor:default}
+.gp [hidden]{display:none}
+</style>
+</head>
+<body>
+<header><div><h1 id="ttl">ভোটার তথ্য অনুসন্ধান</h1><div id="cd"></div></div><div class="hb"><button class="ib red" id="emg">জরুরী প্রয়োজনে</button><button class="ib" id="gear">সেটিং</button></div></header>
+<div id="banner"></div>
+
+<div class="wrap">
+  <div class="card sf">
+    <div class="g">
+      <div><label for="q_name">নাম</label><input id="q_name" type="search" placeholder="ভোটারের নাম" autocomplete="off"></div>
+      <div><label for="q_father">পিতার নাম</label><input id="q_father" type="search" placeholder="পিতার নাম" autocomplete="off"></div>
+      <div><label for="q_mother">মাতার নাম</label><input id="q_mother" type="search" placeholder="মাতার নাম" autocomplete="off"></div>
+      <div><label for="q_dob">জন্ম তারিখ</label><input id="q_dob" type="search" placeholder="যেমন ১৫/০৩/১৯৯০ বা ১৯৯০" autocomplete="off"></div>
+    </div>
+    <div class="sc"><label for="scope">এলাকা</label><select id="scope"></select></div>
+    <div class="gp"><button type="button" id="gm" aria-pressed="true">পুরুষ</button><button type="button" id="gf" aria-pressed="true">মহিলা</button><button type="button" id="pin" aria-pressed="false">📌 পিন করুন</button></div>
+    <div class="hint" id="pinmsg" hidden>এলাকা পিন করা আছে। বদলাতে আগে পিন ছাড়ুন।</div>
+    <div class="hint">যে ঘরে লিখবেন শুধু সেই তথ্যেই খোঁজা হবে। একাধিক ঘর পূরণ করলে সবগুলো একসাথে মিলবে।</div>
+    <div class="sbtn"><button class="btn go" id="go">সার্চ করুন</button><button class="btn sec" id="rs">মুছুন</button></div>
+  </div>
+  <div id="res"></div>
+</div>
+
+<div id="set">
+  <div class="bar"><h2>সেটিং</h2><button class="btn sec" id="setx">✕ বন্ধ</button></div>
+  <div class="wrap">
+
+    <div class="card usr">
+      <h3>ডেটা প্যাক খুলুন</h3>
+      <div class="hint">প্যাক ফাইল বেছে পাসকোড লিখুন। একবার খুললে তথ্য এই ফোনেই থাকবে, ইন্টারনেট লাগবে না।</div>
+      <input id="pf" type="file"><div style="height:8px"></div>
+      <input id="pk" type="password" placeholder="পাসকোড">
+      <div class="sbtn"><button class="btn" id="pgo" style="flex:1">প্যাক খুলুন</button></div>
+    </div>
+
+    <div class="card adm">
+      <h3>১. এলাকার তালিকা যোগ করুন</h3>
+      <div class="hint">Excel বা CSV ফাইল দিন। একই নামে আবার দিলে আগেরটি বদলে যাবে।</div>
+      <input id="aname" placeholder="এলাকার নাম (যেমন: ওয়ার্ড ৩)">
+      <div style="margin-top:8px"><input id="afile" type="file" accept=".xlsx,.csv,.txt"></div>
+      <div class="hint" style="margin-top:10px">ঐচ্ছিক: কার্ডের ছবির ফাইল (…_cards.json)। দিলে ভোটার নির্বাচনের পর মূল তালিকার কার্ডটি হুবহু দেখাবে।</div>
+      <input id="aimg" type="file" accept=".json,application/json">
+      <div id="mapbox"></div>
+    </div>
+
+    <div class="card"><h3>সংরক্ষিত তালিকা</h3><div id="lists"></div></div>
+
+    <div class="card adm">
+      <h3>২. পেজের ডিজাইন ও প্যাকের সেটিং</h3>
+      <div class="hint">নিচে যা বদলাবেন, প্রিভিউতে সঙ্গে সঙ্গে দেখা যাবে। এই ডিজাইন প্যাকের ভেতরে ঢুকবে এবং গ্রাহকের অ্যাপে একই রকম দেখাবে।</div>
+      <input id="bname" placeholder="নাম (যেমন: প্রার্থীর নাম)">
+      <input id="bslogan" placeholder="উপরের স্লোগান (ঐচ্ছিক)" style="margin-top:8px">
+      <div class="bimgs">
+        <div><span class="bl">ছবি</span><input id="bphoto" type="file" accept="image/*"><img id="bphotoP" alt=""></div>
+        <div><span class="bl">মার্কা / লোগো</span><input id="bsym" type="file" accept="image/*"><img id="bsymP" alt=""></div>
+      </div>
+      <span class="bl">রং</span><div id="sw"></div>
+      <span class="bl">ভোট গ্রহণ শেষের সময় (কাউন্টডাউনের জন্য)</span>
+      <input id="bend" type="datetime-local">
+      <textarea id="bmsg" rows="3" placeholder="নিচের বার্তা (যেমন: আপনার মূল্যবান ভোট আমাদের শক্তি)"></textarea>
+      <span class="bl">জরুরী প্রয়োজনে পেজের তথ্য</span>
+      <input id="bcont" placeholder="প্রার্থীর মোবাইল নম্বর">
+      <input id="beconame" placeholder="প্রধান নির্বাচন পরিচালনাকারীর নাম" style="margin-top:8px">
+      <input id="beconum" placeholder="প্রধান নির্বাচন পরিচালনাকারীর মোবাইল" style="margin-top:8px">
+      <input id="beagname" placeholder="কেন্দ্রের প্রধান এজেন্টের নাম" style="margin-top:8px">
+      <input id="beagnum" placeholder="কেন্দ্রের প্রধান এজেন্টের মোবাইল (ঐচ্ছিক)" style="margin-top:8px">
+      <span class="bl">প্রিভিউ (নমুনা তথ্য)</span>
+      <div class="big"><div class="card" id="pv"></div></div>
+      <div class="sbtn"><button class="btn" id="bapply" style="flex:1">✔ প্রয়োগ ও সংরক্ষণ</button><button class="btn sec" id="breset">মুছুন</button></div>
+    </div>
+
+    <div class="card adm">
+      <h3>৩. গ্রাহকের প্যাক বানান</h3>
+      <div class="hint">এলাকার তথ্য ও ব্র্যান্ডিং পাসকোড দিয়ে তালা দেওয়া একটি ফাইলে যাবে। ফাইল হোয়াটসঅ্যাপে পাঠান, পাসকোড আলাদাভাবে জানান।</div>
+      <select id="pscope" style="width:100%;flex:none;margin-bottom:8px"></select>
+      <input id="pcode" placeholder="পাসকোড (কমপক্ষে ৪ অক্ষর)">
+      <div class="sbtn"><button class="btn" id="pdl" style="flex:1">ডাউনলোড</button><button class="btn" id="psh" style="flex:1">শেয়ার</button></div>
+      <div id="pres" style="display:none;margin-top:10px"><div class="hint" id="pinfo"></div><a id="plink" class="btn sec" style="display:block;text-align:center;text-decoration:none"></a></div>
+    </div>
+
+  </div>
+</div>
+
+<div id="emgp">
+  <div class="bar"><h2>জরুরী প্রয়োজনে</h2><button class="btn sec" id="emgx">← ফিরে যান</button></div>
+  <div id="emgc"></div>
+  <div id="dev"></div>
+</div>
+<div id="full">
+  <div class="bar"><h2>✔ নির্বাচিত ভোটার</h2><button class="btn sec" id="fx">← ফিরে যান</button></div>
+  <div class="wrap big"><div class="card" id="fc"></div>
+    <div class="act" style="display:flex;gap:8px"><button class="btn" id="copy" style="flex:1;font-size:18px;padding:14px">কপি করুন</button></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script id="emb" type="application/json">{"user":true}</script>
+<script>
+"use strict";
+const SRC="<!DOCTYPE html>\n"+document.documentElement.outerHTML;
+const EMB=(()=>{try{const t=document.getElementById("emb").textContent.trim();return t?JSON.parse(t):null}catch(e){return null}})();
+const IDM={sl:0,vsl:1,name:2,father:3,mother:4,dob:5,area:6,center:7,img:8};
+const $=id=>document.getElementById(id);
+const F=[["sl","ক্রমিক নং"],["vsl","ভোটার নং"],["name","নাম"],["father","পিতার নাম"],["mother","মাতার নাম"],["dob","জন্ম তারিখ"],["area","ভোটার এলাকা"],["center","ভোট কেন্দ্র"]];
+let meta=[],recs=[],picked=null,lastHits=[],pending=null;
+
+/* ---------- নরমালাইজ ---------- */
+function N(s){return String(s==null?"":s).normalize("NFC")
+  .replace(/\u09AF\u09BC/g,"\u09DF").replace(/\u09A1\u09BC/g,"\u09DC").replace(/\u09A2\u09BC/g,"\u09DD")
+  .replace(/[\u200B-\u200D\uFEFF]/g,"").replace(/[\u09E6-\u09EF]/g,c=>c.charCodeAt(0)-0x09E6)
+  .toLowerCase().replace(/\s+/g," ").trim()}
+
+/* ---------- IndexedDB ---------- */
+function db(){return new Promise((res,rej)=>{const r=indexedDB.open("voterdb2",1);r.onupgradeneeded=()=>r.result.createObjectStore("kv");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+async function dbSet(k,v){const d=await db();return new Promise((res,rej)=>{const t=d.transaction("kv","readwrite");v===null?t.objectStore("kv").delete(k):t.objectStore("kv").put(v,k);t.oncomplete=res;t.onerror=()=>rej(t.error)})}
+async function dbGet(k){const d=await db();return new Promise((res,rej)=>{const r=d.transaction("kv").objectStore("kv").get(k);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+
+/* ---------- ফাইল পার্সার ---------- */
+function parseCSV(t){t=t.replace(/^\uFEFF/,"");const o=[];let r=[],f="",q=false;
+ for(let i=0;i<t.length;i++){const c=t[i];
+  if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}
+  else if(c=='"')q=true;else if(c==","){r.push(f);f=""}
+  else if(c=="\n"||c=="\r"){if(c=="\r"&&t[i+1]=="\n")i++;r.push(f);o.push(r);r=[];f=""}else f+=c}
+ if(f!==""||r.length){r.push(f);o.push(r)}return o}
+async function inflate(u){const s=new Blob([u]).stream().pipeThrough(new DecompressionStream("deflate-raw"));return new Uint8Array(await new Response(s).arrayBuffer())}
+async function unzip(buf){const v=new DataView(buf),u=new Uint8Array(buf);let e=-1;
+ for(let i=buf.byteLength-22;i>=0;i--)if(v.getUint32(i,true)==0x06054b50){e=i;break}
+ if(e<0)throw new Error("সঠিক .xlsx ফাইল নয়");
+ const n=v.getUint16(e+10,true);let p=v.getUint32(e+16,true);const z={},dec=new TextDecoder();
+ for(let k=0;k<n;k++){const m=v.getUint16(p+10,true),cs=v.getUint32(p+20,true),nl=v.getUint16(p+28,true),el=v.getUint16(p+30,true),cl=v.getUint16(p+32,true),lo=v.getUint32(p+42,true);
+  const name=dec.decode(u.subarray(p+46,p+46+nl));
+  z[name]=async()=>{const ln=v.getUint16(lo+26,true),le=v.getUint16(lo+28,true),st=lo+30+ln+le,d=u.subarray(st,st+cs);return dec.decode(m==8?await inflate(d):d)};
+  p+=46+nl+el+cl}return z}
+function colIdx(r){let n=0;for(const c of r.replace(/\d/g,""))n=n*26+c.charCodeAt(0)-64;return n-1}
+async function parseXLSX(buf){const z=await unzip(buf),P=new DOMParser(),X=async n=>P.parseFromString(await z[n](),"application/xml");
+ let ss=[];if(z["xl/sharedStrings.xml"]){const d=await X("xl/sharedStrings.xml");ss=[...d.getElementsByTagName("si")].map(si=>[...si.getElementsByTagName("t")].map(t=>t.textContent).join(""))}
+ const names=Object.keys(z).filter(k=>/^xl\/worksheets\/sheet\d+\.xml$/.test(k)).sort((a,b)=>parseInt(a.match(/\d+/g).pop())-parseInt(b.match(/\d+/g).pop()));
+ if(!names.length)throw new Error("কোনো শিট পাওয়া যায়নি");
+ const d=await X(names[0]),out=[];
+ for(const r of d.getElementsByTagName("row")){const a=[];
+  for(const c of r.getElementsByTagName("c")){const t=c.getAttribute("t"),v=c.getElementsByTagName("v")[0];let val="";
+   if(t=="s")val=ss[+v.textContent]||"";else if(t=="inlineStr")val=[...c.getElementsByTagName("t")].map(x=>x.textContent).join("");else if(v)val=v.textContent;
+   a[colIdx(c.getAttribute("r"))]=val}
+  out.push(Array.from(a,x=>x==null?"":x))}return out}
+
+/* ---------- কলাম শনাক্ত ---------- */
+function autoMap(h){
+ const rules={vsl:/(ভোটার|voter).*(ক্রম|সিরিয়াল|serial|sl|নং|no|id)/i,father:/পিতা|বাবা|father/i,mother:/মাতা|মা$|mother/i,dob:/জন্ম|dob|birth/i,center:/কেন্দ্র|center|centre/i,area:/এলাকা|area/i,name:/নাম|name/i,sl:/ক্রম|সিরিয়াল|serial|^sl|নং|no\.?$/i};
+ const used=new Set(),m={};
+ for(const k of ["vsl","father","mother","dob","center","area","name","sl"]){
+  const i=h.findIndex((x,j)=>!used.has(j)&&rules[k].test(String(x).trim()));
+  if(i>=0){m[k]=i;used.add(i)}else m[k]=-1}
+ return m}
+function fixDate(v){v=String(v).trim();if(/^\d{5}(\.\d+)?$/.test(v)){const d=new Date((parseFloat(v)-25569)*864e5);
+ return String(d.getUTCDate()).padStart(2,"0")+"/"+String(d.getUTCMonth()+1).padStart(2,"0")+"/"+d.getUTCFullYear()}return v}
+
+/* ---------- রেকর্ড তৈরি ---------- */
+function makeRecs(m,rows,areaName){
+ const g=(r,k)=>m[k]>=0?String(r[m[k]]==null?"":r[m[k]]).trim():"";
+ return rows.map((r,i)=>{const o={sl:g(r,"sl")||String(i+1),vsl:g(r,"vsl"),name:g(r,"name"),father:g(r,"father"),mother:g(r,"mother"),dob:fixDate(g(r,"dob")),area:g(r,"area")||areaName,center:g(r,"center"),img:g(r,"img"),list:areaName};
+  o.dd=N(o.dob).replace(/\D/g,"");
+  o.nn=N(o.name);o.nf=N(o.father);o.nm=N(o.mother);return o})}
+async function loadAll(){
+ try{PIN=(await dbGet("pin"))||null}catch(e){}
+ if(EMB&&EMB.lists){recs=[];meta=EMB.lists.map(l=>({name:l.name,count:l.rows.length}));for(const l of EMB.lists)for(const r of makeRecs(l.map,l.rows,l.name))recs.push(r);renderScope();search();return}
+ meta=(await dbGet("meta"))||[];recs=[];
+ for(const m of meta){const d=await dbGet("d:"+m.id);if(d){const im=d.imgs;for(const r of makeRecs(d.map,d.rows,m.name)){if(im&&!r.img)r.img=im[N(r.sl)]||"";recs.push(r)}}}
+ renderScope();renderLists();autoBrand();search()}
+
+/* ---------- এলাকা, পুরুষ/মহিলা ও পিন ---------- */
+const G={m:true,f:true};let PIN=null;
+const gRe=w=>new RegExp("(^|[^\\u0980-\\u09FFa-z])(?:"+w+")(?:দের)?(?![\\u0980-\\u09FFa-z])","i");
+const RF=gRe("মহিলা|নারী|female"),RM=gRe("পুরুষ|male");
+function split(name){const n=String(name).normalize("NFC"),g=RF.test(n)?"f":RM.test(n)?"m":"";
+ if(!g)return{a:name,g};
+ const a=n.replace(g==="f"?RF:RM,"$1").replace(/\(\s*\)|\[\s*\]/g,"").replace(/\s+/g," ").replace(/^[\s\-–—_,:|]+|[\s\-–—_,:|]+$/g,"");
+ return{a:a||"সাধারণ",g}}
+function inScope(name){const x=split(name),sc=$("scope").value;return(sc==="*"||x.a===sc)&&(!x.g||G[x.g])}
+function syncG(){const sc=$("scope").value,has={};
+ meta.forEach(m=>{const x=split(m.name);if(x.g&&(sc==="*"||x.a===sc))has[x.g]=true});
+ if(!(G.m&&has.m)&&!(G.f&&has.f))G.m=G.f=true;
+ for(const k of ["m","f"]){const b=$("g"+k);b.hidden=!(has.m||has.f);b.disabled=!!PIN||!has[k];b.setAttribute("aria-pressed",!!(has[k]&&G[k]))}
+ $("scope").disabled=!!PIN;$("pin").setAttribute("aria-pressed",!!PIN);$("pin").textContent=PIN?"📌 পিন ছাড়ুন":"📌 পিন করুন";$("pinmsg").hidden=!PIN}
+function areaChanged(){picked=null;syncG();autoBrand();search()}
+for(const k of ["m","f"])$("g"+k).onclick=()=>{const o=k==="m"?"f":"m";
+ if(G[k]&&$("g"+o).getAttribute("aria-pressed")!=="true"){toast("অন্তত একটি সিলেক্ট রাখতে হবে");return}
+ G[k]=!G[k];areaChanged()};
+$("pin").onclick=async()=>{PIN=PIN?null:{a:$("scope").value,m:G.m,f:G.f};syncG();
+ try{await dbSet("pin",PIN)}catch(e){toast("পিন সংরক্ষণ করা যায়নি, অ্যাপ বন্ধ করলে থাকবে না")}};
+
+/* ---------- সেটিং ---------- */
+function renderScope(){const s=$("scope"),cur=s.value;s.innerHTML="";s.add(new Option("সব এলাকা","*"));[...new Set(meta.map(m=>split(m.name).a))].forEach(a=>s.add(new Option(a,a)));const has=v=>[...s.options].some(o=>o.value===v);if(has(cur))s.value=cur;
+  if(PIN){if(has(PIN.a)){s.value=PIN.a;G.m=PIN.m;G.f=PIN.f}else if(meta.length){PIN=null;dbSet("pin",null).catch(()=>{})}}
+  syncG();
+ const p=$("pscope");p.innerHTML="";p.add(new Option("সব এলাকা একসাথে","*"));meta.forEach(m=>p.add(new Option(m.name,m.name)))}
+function renderLists(){const b=$("lists");b.innerHTML="";
+ if(!meta.length){b.innerHTML='<div class="empty">এখনো কোনো তালিকা নেই</div>';return}
+ meta.forEach(m=>{const d=document.createElement("div");d.className="li";
+  const t=document.createElement("div");t.textContent=m.name;const s=document.createElement("small");s.textContent=m.count+" জন"+(m.imgs?" · "+m.imgs+"টি কার্ডের ছবি":"");t.appendChild(s);
+  const x=document.createElement("button");x.className="btn dg";x.textContent="মুছুন";
+  x.onclick=async()=>{if(!confirm(m.name+" তালিকা মুছে ফেলবেন?"))return;meta=meta.filter(k=>k.id!==m.id);await dbSet("meta",meta);await dbSet("d:"+m.id,null);await loadAll()};
+  d.append(t,x);b.appendChild(d)})}
+$("afile").addEventListener("change",async e=>{
+ const f=e.target.files[0];if(!f)return;const box=$("mapbox");box.innerHTML="পড়া হচ্ছে…";
+ try{let data=/\.xlsx$/i.test(f.name)?await parseXLSX(await f.arrayBuffer()):parseCSV(await f.text());
+  data=data.filter(r=>r.some(c=>String(c).trim()!==""));if(data.length<2)throw new Error("ফাইলে পর্যাপ্ত তথ্য নেই");
+  const h=data[0].map(String);pending={h,rows:data.slice(1),map:autoMap(h)};
+  if(!$("aname").value.trim())$("aname").value=f.name.replace(/\.[^.]+$/,"");
+  showMap()}catch(err){box.textContent="ত্রুটি: "+err.message}});
+function showMap(){const box=$("mapbox");box.innerHTML="";
+ const p=document.createElement("div");p.className="hint";p.style.marginTop="10px";p.textContent="কলাম মিলিয়ে নিন (স্বয়ংক্রিয়ভাবে বাছা হয়েছে, ভুল হলে বদলান)। ফাইলে "+pending.rows.length+"টি সারি।";box.appendChild(p);
+ const g=document.createElement("div");g.className="map";
+ F.forEach(([k,label])=>{const w=document.createElement("div");const l=document.createElement("label");l.textContent=label;
+  const s=document.createElement("select");s.add(new Option("— নেই —","-1"));pending.h.forEach((x,i)=>s.add(new Option(x||("কলাম "+(i+1)),i)));
+  s.value=pending.map[k];s.onchange=()=>pending.map[k]=+s.value;w.append(l,s);g.appendChild(w)});
+ box.appendChild(g);
+ const sv=document.createElement("button");sv.className="btn";sv.textContent="সংরক্ষণ করুন";sv.onclick=saveList;box.appendChild(sv)}
+let imgPending=null;
+$("aimg").addEventListener("change",async e=>{const f=e.target.files[0];imgPending=null;if(!f)return;
+ try{const o=JSON.parse(await f.text()),c=o&&o.cards;if(!c||typeof c!=="object")throw new Error("এটি কার্ডের ছবির ফাইল নয়");
+  const m={};let n=0;for(const k in c){if(typeof c[k]==="string"&&c[k].indexOf("data:image/")===0){m[N(k)]=c[k];n++}}
+  if(!n)throw new Error("ফাইলে কোনো ছবি নেই");imgPending=m;toast(n+"টি কার্ডের ছবি পড়া হয়েছে ✔ — এবার ‘সংরক্ষণ করুন’ চাপুন")}
+ catch(x){e.target.value="";alert("কার্ডের ছবির ফাইল পড়া যায়নি: "+x.message)}});
+async function saveList(){
+ const name=$("aname").value.trim();if(!name){alert("এলাকার নাম দিন");return}
+ if(pending.map.name<0){alert("'নাম' কলাম বাছাই করুন");return}
+ const old=meta.find(m=>m.name===name),id=old?old.id:String(Date.now());
+ const ni=imgPending?Object.keys(imgPending).length:0;
+ await dbSet("d:"+id,{map:pending.map,rows:pending.rows,imgs:imgPending||undefined});
+ if(old){old.count=pending.rows.length;old.imgs=ni}else meta.push({id,name,count:pending.rows.length,imgs:ni});
+ await dbSet("meta",meta);pending=null;imgPending=null;$("mapbox").innerHTML="";$("aname").value="";$("afile").value="";$("aimg").value="";
+ await loadAll();toast("সংরক্ষিত হয়েছে ✔")}
+function b64e(u){let s="";for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)}
+function b64d(t){const s=atob(t),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u}
+async function gz(u,c){const st=new Blob([u]).stream().pipeThrough(c?new CompressionStream("gzip"):new DecompressionStream("gzip"));return new Uint8Array(await new Response(st).arrayBuffer())}
+async function dkey(code,salt){const km=await crypto.subtle.importKey("raw",new TextEncoder().encode(code),"PBKDF2",false,["deriveKey"]);
+ return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:150000,hash:"SHA-256"},km,{name:"AES-GCM",length:256},false,["encrypt","decrypt"])}
+function needCrypto(){if(!window.crypto||!crypto.subtle)throw new Error("এই ব্রাউজারে এনক্রিপশন চালু নেই, Chrome-এ ফাইলটি খুলুন")}
+async function sealPack(lists,code){needCrypto();
+ const raw=await gz(new TextEncoder().encode(JSON.stringify({lists})),true);
+ const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+ const ct=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv},await dkey(code,salt),raw));
+ return JSON.stringify({app:"voter-pack",v:1,salt:b64e(salt),iv:b64e(iv),data:b64e(ct)})}
+async function unsealPack(txt,code){needCrypto();
+ let o;try{o=JSON.parse(txt)}catch(e){throw new Error("এটি সঠিক প্যাক ফাইল নয়")}
+ if(o.app!=="voter-pack")throw new Error("এটি সঠিক প্যাক ফাইল নয়");
+ let raw;try{raw=new Uint8Array(await crypto.subtle.decrypt({name:"AES-GCM",iv:b64d(o.iv)},await dkey(code,b64d(o.salt)),b64d(o.data)))}catch(e){throw new Error("পাসকোড ভুল অথবা ফাইল নষ্ট")}
+ return JSON.parse(new TextDecoder().decode(await gz(raw,false))).lists}
+async function collect(names){const lists=[];
+ for(const m of meta){if(names&&!names.includes(m.name))continue;const d=await dbGet("d:"+m.id),mp=d.map;
+  lists.push({name:m.name,map:IDM,rows:d.rows.map(r=>{const a=F.map(([k])=>mp[k]>=0?String(r[mp[k]]==null?"":r[mp[k]]).trim():"");
+   a.push(d.imgs?(d.imgs[N(a[0])]||""):(mp.img>=0&&r[mp.img]?String(r[mp.img]):""));return a})})}
+ return lists}
+let _pu=null;
+function showLink(f){if(_pu)URL.revokeObjectURL(_pu);_pu=URL.createObjectURL(f);
+ $("pinfo").textContent="প্যাক তৈরি হয়েছে ("+Math.max(1,Math.round(f.size/1024))+" KB)। ডাউনলোড শুরু না হলে নিচের বোতামে চাপুন।";
+ const a=$("plink");a.href=_pu;a.download=f.name;a.textContent="ফাইল সংরক্ষণ করুন: "+f.name;$("pres").style.display="block"}
+function saveBlob(f){const a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),10000)}
+async function packGo(share){
+ const code=$("pcode").value;if(code.length<4){alert("কমপক্ষে ৪ অক্ষরের পাসকোড দিন");return}
+ if(!meta.length){alert("কোনো তালিকা নেই");return}
+ const sc=$("pscope").value;
+ try{toast("প্যাক তৈরি হচ্ছে…");const lists=await collect(sc==="*"?null:[sc]);const bb=getBrand();if(hasB(bb)||bb.end||hasE(bb)||bb.color!=="#0b7a4b")lists.forEach(l=>{l.brand=bb});const txt=await sealPack(lists,code);
+  const fn="voter-pack-"+(sc==="*"?"all":sc.replace(/[\\\/:*?"<>|\s]+/g,"-"))+"-"+new Date().toISOString().slice(0,10)+".txt";
+  const file=new File([txt],fn,{type:"text/plain"});showLink(file);
+  if(share&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:"ডেটা প্যাক"});return}catch(e){if(e.name==="AbortError")return}}
+  saveBlob(file);toast("প্যাক ডাউনলোড হচ্ছে ✔")}catch(e){alert("প্যাক বানানো যায়নি: "+e.message)}}
+$("pdl").onclick=()=>packGo(false);
+$("psh").onclick=()=>packGo(true);
+$("pgo").onclick=async()=>{
+ const f=$("pf").files[0],code=$("pk").value;
+ if(!f){alert("প্যাক ফাইলটি বাছুন");return}
+ if(!code){alert("পাসকোড লিখুন");return}
+ try{toast("খোলা হচ্ছে…");const lists=await unsealPack(await f.text(),code);
+  for(const l of lists){const old=meta.find(m=>m.name===l.name),id=old?old.id:String(Date.now())+Math.random().toString(36).slice(2,6);
+   await dbSet("d:"+id,{map:l.map,rows:l.rows});if(old)old.count=l.rows.length;else meta.push({id,name:l.name,count:l.rows.length});const mm=meta.find(m=>m.id===id);if(l.brand)mm.brand=l.brand;else delete mm.brand}
+  await dbSet("meta",meta);$("pk").value="";$("pf").value="";await loadAll();toast(lists.length+"টি এলাকার তথ্য যুক্ত হয়েছে ✔")}
+ catch(e){alert(e.message)}};
+
+let BR=null;const BF={photo:"",symbol:"",color:"#0b7a4b"};
+const SW=["#0b7a4b","#1565c0","#6a1b9a","#e65100","#c62828","#00796b"];
+function shade(h,p){const n=parseInt(h.slice(1),16),f=1+p,c=v=>Math.max(0,Math.min(255,Math.round(v*f)));return "#"+((1<<24)+(c(n>>16)<<16)+(c(n>>8&255)<<8)+c(n&255)).toString(16).slice(1)}
+function imgData(f,max,type){return new Promise((res,rej)=>{const im=new Image(),u=URL.createObjectURL(f);
+ im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
+  const x=c.getContext("2d");if(type==="image/jpeg"){x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height)}x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL(type,.85))};
+ im.onerror=()=>rej(new Error("ছবি পড়া যায়নি"));im.src=u})}
+function mkImg(src,cls){const i=document.createElement("img");i.src=src;i.className=cls;i.alt="";return i}
+function cenOf(r){return r.center}
+function hasE(b){return !!(b&&(b.contact||b.econame||b.econum||b.eagname||b.eagnum))}
+function hasB(b){return !!(b&&(b.name||b.photo||b.symbol||b.slogan||b.msg))}
+function brandStrip(b,cls){const d=document.createElement("div");d.className=cls;
+ if(b.photo)d.appendChild(mkImg(b.photo,"ph"));
+ const t=document.createElement("div");t.className="tx";
+ const add=(c,x)=>{if(!x)return;const e=document.createElement("div");e.className=c;e.textContent=x;t.appendChild(e)};
+ add("bnm",b.name);add("bms",b.slogan||(cls==="banner"?b.msg:""));
+ d.appendChild(t);if(b.symbol)d.appendChild(mkImg(b.symbol,"sy"));return d}
+function brandVars(el,b){const rs=el.style;
+ if(b&&b.color&&b.color!=="#0b7a4b"){rs.setProperty("--ac",b.color);rs.setProperty("--hd1",b.color);rs.setProperty("--hd2",shade(b.color,-.4));rs.setProperty("--ac2",b.color+"22")}
+ else["--ac","--hd1","--hd2","--ac2"].forEach(k=>rs.removeProperty(k))}
+const SAMPLE={name:"নমুনা ভোটার",sl:"১২৩",vsl:"৪৮০৩২৭০০০৪৫২",father:"নমুনা পিতা",mother:"নমুনা মাতা",dob:"০১/০১/১৯৯০",area:"নমুনা এলাকা",center:"নমুনা কেন্দ্র"};
+function renderFull(fc,r,b){fc.innerHTML="";r=Object.assign({},r);
+  if(b&&(b.name||b.photo||b.symbol||b.slogan))fc.appendChild(brandStrip(b,"fbrand"));
+  const row=(k,l)=>{const kv=document.createElement("div");kv.className="kv"+(k==="sl"?" sl":"");const bb=document.createElement("b");bb.textContent=l;const sp=document.createElement("span");sp.textContent=(k==="center"?cenOf(r):r[k])||"—";kv.append(bb,sp);fc.appendChild(kv)};
+  if(r.img){
+   /* কার্ডের ছবি থাকলে: ক্রমিক নং ও নাম এক লাইনে, মাঝখানে মূল কার্ডের ছবি, তারপর ভোট কেন্দ্র (ভোটার এলাকা এই পেজে নেই) */
+   const sr=document.createElement("div");sr.className="snrow";
+   const sn=document.createElement("span");sn.className="snno";sn.textContent="ক্রমিক নং: "+(r.sl||"—");
+   const n=document.createElement("div");n.className="nm";n.textContent=r.name;
+   sr.append(sn,n);fc.appendChild(sr);
+   const ci=document.createElement("img");ci.className="cimg";ci.alt="";ci.src=r.img;fc.appendChild(ci);
+   row("center","ভোট কেন্দ্র");
+  }else{
+   const n=document.createElement("div");n.className="nm";n.textContent=r.name;fc.appendChild(n);
+   for(const [k,l] of F){if(k==="name"||k==="area")continue;row(k,l)}
+  }
+  if(b&&b.msg){const m=document.createElement("div");m.className="fmsg";m.textContent=b.msg;fc.appendChild(m)}}
+let cdT=null;
+const BD=x=>String(x).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
+function tick(){const e=$("cd");if(!BR||!BR.end){e.style.display="none";return}
+ e.style.display="inline-block";const ms=BR.end-Date.now();
+ if(ms<=0){e.textContent="ভোট গ্রহণ শেষ";if(cdT){clearInterval(cdT);cdT=null}return}
+ const t=Math.floor(ms/1000),d=Math.floor(t/86400),h=Math.floor(t%86400/3600),m=Math.floor(t%3600/60),sc=t%60,z=n=>BD(String(n).padStart(2,"0"));
+ e.textContent="ভোট শেষ হতে বাকি: "+(d?BD(d)+" দিন ":"")+z(h)+" ঘণ্টা "+z(m)+" মিনিট "+z(sc)+" সেকেন্ড"}
+function startCd(){if(cdT){clearInterval(cdT);cdT=null}tick();if(BR&&BR.end&&BR.end>Date.now())cdT=setInterval(tick,1000)}
+function pvUpdate(){const e=$("pv");if(!e)return;const b=getBrand();brandVars(e,b);renderFull(e,SAMPLE,b)}
+function applyBrand(b){
+ const has=hasB(b);BR=b&&(has||b.color||b.end||hasE(b))?b:null;
+ brandVars(document.documentElement,b);
+ const bn=$("banner");bn.innerHTML="";
+ if(has){const x=brandStrip(b,"banner");while(x.firstChild)bn.appendChild(x.firstChild);bn.style.display="flex";document.title=b.name||document.title}else bn.style.display="none";
+ startCd()}
+function autoBrand(){
+ if(!document.body.classList.contains("user"))return;
+ const sc=$("scope").value;let b=null;
+ if(sc!=="*"){const m=meta.find(x=>x.brand&&inScope(x.name));if(m)b=m.brand}
+ if(!b)for(const m of meta)if(m.brand)b=m.brand;
+ if(!b&&EMB&&EMB.brand)b=EMB.brand;
+ applyBrand(b)}
+function getBrand(){return{end:$("bend").value?new Date($("bend").value).getTime():0,name:$("bname").value.trim(),slogan:$("bslogan").value.trim(),photo:BF.photo,symbol:BF.symbol,color:BF.color,msg:$("bmsg").value.trim(),contact:$("bcont").value.trim(),econame:$("beconame").value.trim(),econum:$("beconum").value.trim(),eagname:$("beagname").value.trim(),eagnum:$("beagnum").value.trim(),copyMsg:true}}
+function setSw(c){BF.color=c;[...$("sw").children].forEach(e=>e.classList.toggle("on",e.dataset.c===c));pvUpdate()}
+function prev(id,v){const e=$(id);if(v){e.src=v;e.style.display="block"}else e.style.display="none"}
+function fillForm(b){b=b||{};$("bname").value=b.name||"";$("bend").value=b.end?new Date(b.end-new Date(b.end).getTimezoneOffset()*60000).toISOString().slice(0,16):"";$("bslogan").value=b.slogan||"";$("bmsg").value=b.msg||"";$("bcont").value=b.contact||"";$("beconame").value=b.econame||"";$("beconum").value=b.econum||"";$("beagname").value=b.eagname||"";$("beagnum").value=b.eagnum||"";
+ BF.photo=b.photo||"";BF.symbol=b.symbol||"";prev("bphotoP",BF.photo);prev("bsymP",BF.symbol);setSw(b.color||"#0b7a4b");pvUpdate()}
+SW.forEach(c=>{const i=document.createElement("i");i.style.background=c;i.dataset.c=c;i.onclick=()=>setSw(c);$("sw").appendChild(i)});
+$("bphoto").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{BF.photo=await imgData(f,260,"image/jpeg");prev("bphotoP",BF.photo);pvUpdate()}catch(x){alert(x.message)}});
+$("bsym").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{BF.symbol=await imgData(f,200,"image/png");prev("bsymP",BF.symbol);pvUpdate()}catch(x){alert(x.message)}});
+["bname","bslogan","bmsg","bcont","bend"].forEach(i=>$(i).addEventListener("input",pvUpdate));
+$("bapply").onclick=async()=>{const b=getBrand();await dbSet("brand",b);applyBrand(b);toast("ব্র্যান্ডিং প্রয়োগ হয়েছে ✔")};
+$("breset").onclick=async()=>{if(!confirm("ব্র্যান্ডিং মুছে ফেলবেন?"))return;await dbSet("brand",null);fillForm(null);applyBrand(null)};
+const DEV={name:"সোহেল রানা",mobile:"০১৭৩৭১২০৯৯৪",photo:"data:image/jpeg;base64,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"};
+const asc=t=>String(t).replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d));
+async function copyTxt(t,msg){let ok=false;
+ try{await navigator.clipboard.writeText(t);ok=true}catch(e){}
+ if(!ok){const a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{ok=document.execCommand("copy")}catch(e){}a.remove()}
+ toast(ok?msg:"কপি করা যায়নি")}
+function numLine(num){const d=document.createElement("div");d.className="no";
+ const sp=document.createElement("span");sp.textContent=num;
+ const bt=document.createElement("button");bt.className="btn cp";bt.textContent="কপি";bt.onclick=()=>copyTxt(asc(num).replace(/\s+/g,""),"নম্বর কপি হয়েছে ✔");
+ d.append(sp,bt);return d}
+function ccard(lab,nm,no){const c=document.createElement("div");c.className="card cc";
+ const l=document.createElement("div");l.className="lb";l.textContent=lab;c.appendChild(l);
+ if(nm){const n=document.createElement("div");n.className="nm2";n.textContent=nm;c.appendChild(n)}
+ if(no)c.appendChild(numLine(no));return c}
+function renderEmg(){const c=$("emgc");c.innerHTML="";const b=BR||{};let any=false;
+ for(const [lab,nm,no] of [["প্রার্থী",b.name,b.contact],["প্রধান নির্বাচন পরিচালনাকারী",b.econame,b.econum],["কেন্দ্রের প্রধান এজেন্ট",b.eagname,b.eagnum]]){
+  if(!nm&&!no)continue;any=true;c.appendChild(ccard(lab,nm,no))}
+ if(!any){const e=document.createElement("div");e.className="empty";e.textContent="এখনো কোনো জরুরী যোগাযোগের তথ্য দেওয়া হয়নি";c.appendChild(e)}}
+(function(){const d=$("dev");
+ if(DEV.photo)d.appendChild(mkImg(DEV.photo,"dp"));else{const p=document.createElement("div");p.className="dp";p.textContent=DEV.name.charAt(0);d.appendChild(p)}
+ const t=document.createElement("div");t.className="dt";
+ const l=document.createElement("div");l.className="dl";l.textContent="অ্যাপ ডেভেলপার";
+ const n=document.createElement("div");n.className="dn";n.textContent=DEV.name;
+ const m=document.createElement("div");m.className="dm";m.textContent="মোবাইল: "+DEV.mobile;
+ t.append(l,n,m);d.appendChild(t);
+ const bt=document.createElement("button");bt.className="btn cp";bt.textContent="কপি";bt.onclick=()=>copyTxt(asc(DEV.mobile),"নম্বর কপি হয়েছে ✔");d.appendChild(bt)})();
+function openOv(id){$(id).classList.add("on");try{history.pushState({ov:id},"")}catch(e){}}
+function closeOv(id){if(history.state&&history.state.ov===id)history.back();else $(id).classList.remove("on")}
+window.addEventListener("popstate",()=>["set","full","emgp"].forEach(i=>$(i).classList.remove("on")));
+$("emg").onclick=()=>{renderEmg();openOv("emgp")};
+$("emgx").onclick=()=>closeOv("emgp");
+$("gear").onclick=()=>openOv("set");
+$("setx").onclick=()=>closeOv("set");
+
+/* ---------- সার্চ ও ফল ---------- */
+function card(r,withBtn){const c=document.createElement("div");c.className="card";
+ const h=document.createElement("h3");h.textContent=r.name;c.appendChild(h);
+ for(const [k,l] of F){if(k==="name")continue;const kv=document.createElement("div");kv.className="kv";
+  const b=document.createElement("b");b.textContent=l;const s=document.createElement("span");s.textContent=(k==="center"?cenOf(r):r[k])||"—";kv.append(b,s);c.appendChild(kv)}
+ if(withBtn){const a=document.createElement("div");a.className="act";const b=document.createElement("button");b.className="btn";b.textContent="✔ এটি সঠিক";b.onclick=()=>pick(r);a.appendChild(b);c.appendChild(a)}
+ return c}
+function search(){const out=$("res");out.innerHTML="";
+ if(!recs.length){out.innerHTML='<div class="empty">'+(EMB&&EMB.user?"সেটিং থেকে ‘ডেটা প্যাক খুলুন’ দিয়ে তথ্য যুক্ত করুন":"সেটিং থেকে ভোটার তালিকা (Excel) যুক্ত করুন")+'</div>';return}
+ if(picked){const b=document.createElement("button");b.className="btn sec";b.style.marginBottom="10px";b.textContent="সব ফল আবার দেখুন";b.onclick=()=>{picked=null;search()};out.appendChild(b);out.appendChild(card(picked,false));
+  const o=document.createElement("button");o.className="btn";o.textContent="ফুল স্ক্রিনে দেখুন";o.onclick=()=>openFull(picked);out.appendChild(o);return}
+ const tk=id=>N($(id).value).split(" ").filter(Boolean);
+ const qn=tk("q_name"),qf=tk("q_father"),qm=tk("q_mother"),qd=N($("q_dob").value).replace(/\D/g,"");
+ const any=qn.length||qf.length||qm.length||qd.length;
+ if(!any){out.innerHTML='<div class="empty">উপরের ঘরে লিখে ‘সার্চ করুন’ চাপুন</div>';return}
+ const hits=[];
+ for(const r of recs){if(!inScope(r.list))continue;
+  if(qn.every(t=>r.nn.includes(t))&&qf.every(t=>r.nf.includes(t))&&qm.every(t=>r.nm.includes(t))&&(!qd||r.dd.includes(qd))){hits.push(r);if(hits.length>=100)break}}
+ if(!hits.length){out.innerHTML='<div class="empty">কিছু পাওয়া যায়নি</div>';return}
+ const c=document.createElement("div");c.className="cnt";c.textContent=hits.length>=100?"প্রথম ১০০টি দেখানো হচ্ছে, আরও নির্দিষ্ট করে লিখুন":hits.length+"টি ফল পাওয়া গেছে। সঠিকটিতে ‘এটি সঠিক’ চাপুন।";out.appendChild(c);
+ hits.forEach(r=>out.appendChild(card(r,true)))}
+const IDS=["q_name","q_father","q_mother","q_dob"];
+function go(){picked=null;document.activeElement&&document.activeElement.blur();search();$("res").scrollIntoView({behavior:"smooth",block:"start"})}
+$("go").onclick=go;
+$("rs").onclick=()=>{IDS.forEach(i=>$(i).value="");picked=null;search()};
+IDS.forEach(i=>$(i).addEventListener("keydown",e=>{if(e.key==="Enter")go()}));
+$("scope").addEventListener("change",()=>{G.m=G.f=true;areaChanged()});
+
+/* ---------- ফুল স্ক্রিন ও কপি ---------- */
+function pick(r){picked=r;search();openFull(r)}
+function openFull(r){renderFull($("fc"),r,BR);openOv("full");$("full").scrollTop=0}
+$("fx").onclick=()=>closeOv("full");
+function txt(r){let t=F.map(([k,l])=>l+": "+((k==="center"?cenOf(r):r[k])||"—")).join("\n");
+ if(BR&&BR.copyMsg!==false){const f=[BR.msg,BR.name?"— "+BR.name:""].filter(Boolean).join("\n");if(f)t+="\n\n"+f}
+ return t}
+$("copy").onclick=async()=>{const t=txt(picked);let ok=false;
+ try{await navigator.clipboard.writeText(t);ok=true}catch(e){}
+ if(!ok){const a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{ok=document.execCommand("copy")}catch(e){}a.remove()}
+ toast(ok?"কপি হয়েছে ✔ এখন যেকোনো জায়গায় পেস্ট করুন":"কপি করা যায়নি")};
+function toast(m){const t=$("toast");t.textContent=m;t.style.display="block";clearTimeout(t._t);t._t=setTimeout(()=>t.style.display="none",2200)}
+
+if(EMB){if(EMB.lists)$("gear").style.display="none";if(EMB.user)document.body.classList.add("user")}
+(async()=>{if(EMB&&EMB.brand)applyBrand(EMB.brand);else if(!EMB){try{const b=await dbGet("brand");fillForm(b);if(b)applyBrand(b)}catch(e){fillForm(null)}}})();
+loadAll().catch(()=>renderScope());
+</script>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
+</body>
+</html>
